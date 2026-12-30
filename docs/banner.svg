@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-labelledby="title description">
+  <title id="title">Delulimits</title>
+  <desc id="description">Give your coding agent a stopping rule. A family of experiment paths converges on a check mark.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="16" r="1.2" fill="#334149"/>
+    </pattern>
+    <linearGradient id="ink">
+      <stop stop-color="#111720"/>
+      <stop offset=".35" stop-color="#64adeb"/>
+      <stop offset="1" stop-color="#cbff68"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="340" rx="20" fill="#10151c"/>
+  <rect x="630" width="620" height="340" fill="url(#grid)"/>
+  <g fill="none" stroke="url(#ink)" stroke-width="1.9">
+    <path d="M618 70 C750 360 790 -159 914 107 S1070 176 1152 176"/>
+    <path d="M618 79 C750 344 790 -132 914 113 S1070 176 1152 176"/>
+    <path d="M618 88 C750 328 790 -105 914 119 S1070 176 1152 176"/>
+    <path d="M618 97 C750 312 790 -78 914 125 S1070 176 1152 176"/>
+    <path d="M618 106 C750 296 790 -51 914 131 S1070 176 1152 176"/>
+    <path d="M618 115 C750 280 790 -24 914 137 S1070 176 1152 176"/>
+    <path d="M618 124 C750 264 790 3 914 143 S1070 176 1152 176"/>
+    <path d="M618 133 C750 248 790 30 914 149 S1070 176 1152 176"/>
+    <path d="M618 142 C750 232 790 57 914 155 S1070 176 1152 176"/>
+    <path d="M618 151 C750 216 790 84 914 161 S1070 176 1152 176"/>
+    <path d="M618 160 C750 200 790 111 914 167 S1070 176 1152 176"/>
+    <path d="M618 169 C750 184 790 138 914 173 S1070 176 1152 176"/>
+    <path d="M618 178 C750 168 790 165 914 179 S1070 176 1152 176"/>
+    <path d="M618 187 C750 152 790 192 914 185 S1070 176 1152 176"/>
+    <path d="M618 196 C750 136 790 219 914 191 S1070 176 1152 176"/>
+    <path d="M618 205 C750 120 790 246 914 197 S1070 176 1152 176"/>
+    <path d="M618 214 C750 104 790 273 914 203 S1070 176 1152 176"/>
+    <path d="M618 223 C750 88 790 300 914 209 S1070 176 1152 176"/>
+    <path d="M618 232 C750 72 790 327 914 215 S1070 176 1152 176"/>
+    <path d="M618 241 C750 56 790 354 914 221 S1070 176 1152 176"/>
+    <path d="M618 250 C750 40 790 381 914 227 S1070 176 1152 176"/>
+    <path d="M618 259 C750 24 790 408 914 233 S1070 176 1152 176"/>
+    <path d="M618 268 C750 8 790 435 914 239 S1070 176 1152 176"/>
+    <path d="M618 277 C750 -8 790 462 914 245 S1070 176 1152 176"/>
+    <path d="M618 286 C750 -24 790 489 914 251 S1070 176 1152 176"/>
+  </g>
+  <circle cx="1152" cy="176" r="54" fill="#10151c" stroke="#cbff68"/>
+  <circle cx="1152" cy="176" r="43" fill="#cbff68"/>
+  <path d="m1132 176 13 13 27-29" fill="none" stroke="#10151c" stroke-width="9"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <path d="M68 66h9v18h-9zm15 0h9v18h-9zm15 0h9v18h-9z" fill="#cbff68"/>
+    <text x="124" y="82" font-weight="bold" font-size="17" letter-spacing="3.2" fill="#cbff68">AGENT SKILLS</text>
+    <text x="60" y="201" font-size="107" letter-spacing="-5.5" font-weight="bold" fill="#fafaf5">Delulimits</text>
+    <text x="68" y="264" font-size="32" fill="#c6d3e2">Give your coding agent a stopping rule.</text>
+  </g>
+</svg>

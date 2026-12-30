@@ -1,0 +1,14 @@
+{
+  "name": "delulimits",
+  "metadata": { "description": "Six skills for shipping and improving software with a finite retry budget." },
+  "owner": { "name": "mflaviusgabriel" },
+  "plugins": [
+    {
+      "name": "delulimits",
+      "source": "./plugins/delulimits",
+      "version": "0.1.0",
+      "description": "Give coding agents a retry budget, compare experiments and check the build you ship.",
+      "keywords": ["verification", "debugging", "optimization", "agent-skills"]
+    }
+  ]
+}

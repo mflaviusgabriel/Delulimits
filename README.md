@@ -1,6 +1,112 @@
-# Delulimits 0.1.0
+![Delulimits — Give your coding agent a stopping rule.](docs/banner.svg)
 
-**Delulimits tied Superpowers twice and scored higher once** in three exploratory trials. On Winglight, the grader used an undisclosed Node permission setting that blocked file synchronization in both other submissions. That one incompatibility accounts for the same 11 failed checks in each. How they would score without the restriction is unknown.
+**[Codex](#codex) · [Claude Code](#claude-code) · [OpenCode](#opencode-and-cursor) · [Cursor](#opencode-and-cursor) · [OpenRouter setup](#openrouter) · [Trial results](#trial-results)**
+
+# Delulimits
+
+**The tests passed. Then your agent rebuilt the package. Would you ship it?**
+
+Delulimits gives coding agents six skills for deciding what to try next, when to stop, and what counts as proof. Ask for a faster importer, a stubborn bug fix or a release review. Set the budget once. The agent should keep the best version it can verify and tell you what still needs work.
+
+## Try the release check
+
+Here’s what the included replay tool does with two example histories. Only the last line changes the decision.
+
+```text
+Build 41   reload passed, 3 checks
+Build 42   repacked                   →  continue   missing: reload
+Build 42   reload passed, 3 checks    →  ship       no gaps
+```
+
+<details>
+<summary><strong>Run it offline</strong> · Python 3.10+, no model or API key</summary>
+
+From the repository root in Bash or PowerShell, run each command separately.
+
+```sh
+cat docs/repacked.json | python -B plugins/delulimits/skills/break-the-loop/scripts/replay.py
+cat docs/verified.json | python -B plugins/delulimits/skills/break-the-loop/scripts/replay.py
+```
+
+The [first record](docs/repacked.json) exits with code 2. The [second](docs/verified.json) exits with 0. Try replacing the final count of 3 with 0. The gap comes back even if the result still says `pass`.
+
+The [replay tool](plugins/delulimits/skills/break-the-loop/references/events.md) checks the history you supply. It cannot authenticate reports, supervise an agent or authorize a release.
+
+</details>
+
+## Install
+
+Choose one method per project. All six skills share the same [retry rules](plugins/delulimits/skills/break-the-loop/references/limits.md). Keep them together, then invoke just the one you need.
+
+### Codex
+
+```sh
+codex plugin marketplace add mflaviusgabriel/Delulimits
+codex plugin add delulimits@delulimits-local
+codex plugin list -m delulimits-local --json
+```
+
+Look for `0.1.0` and `"enabled": true`. In Codex Desktop, use the same profile, open a fresh chat and type `$` to find the six skills. If the plugin is already installed but disabled, enable it in Plugins first.
+
+> $delulimits:prove-delivery Build 41 passed reload. We repacked build 42 with a new config. CI exited successfully but ran zero tests. Can we ship? Review only.
+
+### Claude Code
+
+```sh
+claude plugin install delulimits --marketplace mflaviusgabriel/Delulimits
+claude plugin details delulimits@delulimits
+```
+
+Start a fresh Claude Code session. Use the marketplace on `main`. The original v0.1.0 tag predates the Claude Code catalog.
+
+> /delulimits:prove-delivery Build 41 passed reload. We repacked build 42 with a new config. CI exited successfully but ran zero tests. Can we ship? Review only.
+
+### OpenCode and Cursor
+
+From your project root, check for [name conflicts](#what-it-does) in `.agents/skills/` first. Run **one** command. The two installers use the same project directory and `-y` accepts the install without prompting.
+
+```sh
+npx skills@1.13.1 add mflaviusgabriel/Delulimits --skill '*' -a opencode -y
+```
+
+```sh
+npx skills@1.13.1 add mflaviusgabriel/Delulimits --skill '*' -a cursor -y
+```
+
+Reopen the project and ask the agent to load the skill by name.
+
+> Use the prove-delivery skill. Build 41 passed reload. We repacked build 42 with a new config. CI exited successfully but ran zero tests. Can we ship? Review only.
+
+### OpenRouter
+
+Install the skills in OpenCode. In `/connect` choose OpenRouter and enter your key privately. Use `/models` to pick a model that supports tools. [OpenRouter supplies the model](https://openrouter.ai/docs/cookbook/coding-agents/opencode-integration). [OpenCode loads the skills](https://opencode.ai/docs/skills/).
+
+**What to look for in the first answer** · The agent should ask for a reload check on build 42 with a positive executed count. A clean exit alone leaves the release unverified.
+
+[Installation checks, manual setup and removal](docs/INSTALL.md)
+
+## What it does
+
+**Ship** finishes a defined job and checks the result a user will receive. **Push** starts with a baseline and spends a fixed number of attempts on a measurable improvement. For a typo, skip both.
+
+| When you catch yourself saying… | Pick this skill |
+| --- | --- |
+| “Here’s the plan. Take it all the way through delivery.” | [delulimits](plugins/delulimits/skills/delulimits/SKILL.md) |
+| “Can we cut import time in half without losing rows?” | [push-limits](plugins/delulimits/skills/push-limits/SKILL.md) |
+| “That’s the third time you’ve tried the same fix.” | [break-the-loop](plugins/delulimits/skills/break-the-loop/SKILL.md) |
+| “Did you test the archive I’m about to send?” | [prove-delivery](plugins/delulimits/skills/prove-delivery/SKILL.md) |
+| “Find a reproducible defect. Leave the code alone.” | [strict-qa](plugins/delulimits/skills/strict-qa/SKILL.md) |
+| “Two agents finished their parts. Does it work together?” | [finish-the-handoff](plugins/delulimits/skills/finish-the-handoff/SKILL.md) |
+
+The default budget is **six material attempts and two QA passes** across the whole job, including delegated work. With a time budget, the agent reserves the last 20% for integration and checks. These are instructions the agent follows voluntarily. They cannot enforce a hard limit.
+
+**Try a stretch goal** in a project with an existing benchmark.
+
+> Use push-limits to halve CSV import time. Keep row order, validation errors and peak memory within current limits. Try up to four approaches. Compare repeated timings, verify the exported rows and keep the fastest version that passes.
+
+## Trial results
+
+**Delulimits tied Superpowers twice and scored higher once.** On Winglight, an undisclosed Node permission setting blocked file synchronization in both other submissions. That single incompatibility accounts for the same 11 failed checks in each. Their scores without the restriction are unknown.
 
 | Task | Sol without either workflow | Delulimits | Superpowers |
 | --- | ---: | ---: | ---: |
@@ -8,53 +114,12 @@
 | Stockroom · inventory repair | 100 | 100 | 100 |
 | Winglight · release recovery | 48 | 94 | 48 |
 
-Each task had its own 100-point rubric and one submission per condition. Plain Sol completed Stockroom fastest and used the fewest measured tokens. These results cannot establish a general ranking or consistent savings. [Read the full evaluation](docs/TRIALS.md) for the methods, limitations and retained-test results.
+Each task had its own 100-point rubric and one submission per condition. Plain Sol finished Stockroom fastest and used the fewest measured tokens. These results cannot establish a general ranking or predict performance on another host. [Read the full evaluation](docs/TRIALS.md).
 
-## What it does
+## Inspect the release
 
-Delulimits is a skills-only Codex plugin for handing off substantial work. **Ship** finishes the requested job, checks the result as a user would and stops. **Push** pursues a measurable improvement while protecting behavior and keeping the best verified version.
+The catalogs point to the same [six skills](plugins/delulimits/skills) frozen for v0.1.0. [Verify the package](docs/INSTALL.md#verify-the-package) or inspect the [checksums](dev/SHA256SUMS), [freeze report](dev/FREEZE.md), [design sources](dev/study.md), [development probes](dev/cases.md) and [changelog](CHANGELOG.md).
 
-For a typo, a quick explanation or a straightforward edit, skip the workflow. For a larger job, choose the skill that fits. The six skills work independently.
-
-| Pick this skill | When you need to… |
-| --- | --- |
-| [delulimits](plugins/delulimits/skills/delulimits/SKILL.md) | Take a job from an existing plan to a verified deliverable. |
-| [push-limits](plugins/delulimits/skills/push-limits/SKILL.md) | Measure a baseline and compare ways to meet a stretch target. |
-| [break-the-loop](plugins/delulimits/skills/break-the-loop/SKILL.md) | Decide what to investigate when fixes repeat or undo each other. |
-| [prove-delivery](plugins/delulimits/skills/prove-delivery/SKILL.md) | Check whether the package users receive supports each release claim. |
-| [strict-qa](plugins/delulimits/skills/strict-qa/SKILL.md) | Challenge a finished result and report reproducible defects without editing it. |
-| [finish-the-handoff](plugins/delulimits/skills/finish-the-handoff/SKILL.md) | Resume interrupted work or verify that several contributions work together. |
-
-## Install and try it
-
-Verified on Windows with Codex CLI 0.179.0. Clone the repository and keep the checkout available as the [local marketplace](.agents/plugins/marketplace.json). Install in the Codex profile where you want these skills available.
-
-```sh
-git clone https://github.com/mflaviusgabriel/Delulimits.git
-cd Delulimits
-codex plugin marketplace add .
-codex plugin add delulimits@delulimits-local
-codex plugin list -m delulimits-local --json
-```
-
-Check that the listing reports version `0.1.0` and that the plugin is enabled. In a fresh chat, type `$` and select a skill. For example, in a project with an existing importer and benchmark:
-
-> $delulimits:push-limits Aim to halve CSV import time on the existing benchmark. Keep row order, validation errors and memory usage within the current limits. Try up to four approaches. Report repeated timings and verify the exported rows.
-
-To remove the plugin from that profile, run the following command and open a fresh chat.
-
-```sh
-codex plugin remove delulimits@delulimits-local
-```
-
-A disposable profile exposed zero Delulimits skills before installation, six after installation and zero after removal.
-
-## Limits and verification
-
-The [shared defaults](plugins/delulimits/skills/break-the-loop/references/limits.md) allow six material attempts and two QA passes across the job. With a time budget, reserve the final 20% for integration and checks. These limits are advisory. The optional [event replay](plugins/delulimits/skills/break-the-loop/references/events.md) uses Python 3.10+ and checks supplied records. It cannot authenticate evidence or interrupt an agent.
-
-Run the policy suite with `python -B -m unittest discover -s dev`. For package verification, use Python 3.11+, PyYAML and the default Codex Skill Creator installation. Run `python -B dev/verify.py` from the repository root. Set `CODEX_EXE` to the native Codex executable and add `--codex` to include installation, discovery and removal in a temporary profile.
-
-The [original freeze report](dev/FREEZE.md) records the pre-trial candidate. The [changelog](CHANGELOG.md) links the subsequent results. See the [design sources](dev/study.md) and [development probes](dev/cases.md) for the decisions behind the workflow.
+[Report a case where the agent stopped too early or kept going too long](https://github.com/mflaviusgabriel/Delulimits/issues/new). Include the host, skill, budget and smallest safe example. Leave private code and credentials out.
 
 No license has been selected.

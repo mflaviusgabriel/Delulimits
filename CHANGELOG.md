@@ -1,5 +1,11 @@
 # Changelog
 
+## On main · Host integrations
+
+- Added a Claude Code marketplace pointing to the unchanged v0.1.0 plugin.
+- Documented [Codex, Claude Code, OpenCode and Cursor installs](README.md#install), OpenRouter setup through OpenCode and [verification by host](docs/INSTALL.md).
+- Added an [offline replay](README.md#try-the-release-check) showing why a repacked build needs fresh evidence.
+
 ## 0.1.0 · Initial public release
 
 - Released the [six Codex skills](README.md#what-it-does), local marketplace and optional event replay helper.

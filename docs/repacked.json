@@ -1,0 +1,8 @@
+{
+  "required": ["reload"],
+  "artifact": "r41",
+  "events": [
+    ["check", "reload", "r41", "pass", 3, "report-41"],
+    ["build", "r42"]
+  ]
+}

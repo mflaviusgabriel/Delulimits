@@ -108,6 +108,11 @@ def check():
     manifest = json.loads((package/"plugin.json").read_text())
     assert manifest["name"] == listing["name"] == "delulimits"
     assert manifest["version"] == "0.1.0"
+    marketplace = json.loads((root/".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+    plugin, = marketplace["plugins"]
+    assert marketplace["name"] == plugin["name"] == manifest["name"]
+    assert plugin["source"] == listing["source"]["path"]
+    assert plugin["version"] == manifest["version"]
     assert manifest["$schema"] == "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
     assert len(manifest["extensions"]["com.openai"]["interface"]["shortDescription"]) <= 30
     validate = runpy.run_path(str(validator))["validate_skill"]
