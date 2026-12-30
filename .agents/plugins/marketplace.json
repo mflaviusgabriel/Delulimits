@@ -1,0 +1,10 @@
+{
+  "name": "delulimits-local",
+  "interface": {"displayName": "Delulimits local"},
+  "plugins": [{
+    "name": "delulimits",
+    "source": {"source": "local", "path": "./plugins/delulimits"},
+    "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+    "category": "Productivity"
+  }]
+}

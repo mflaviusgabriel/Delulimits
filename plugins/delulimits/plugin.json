@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "delulimits",
+  "version": "0.1.0",
+  "description": "Own delivery, measure ambitious improvements and stop unproductive retries.",
+  "extensions": {"com.openai": {"interface": {
+    "displayName": "Delulimits",
+    "shortDescription": "Bounded, verified delivery",
+    "category": "Productivity"
+  }}}
+}

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+/plugins/delulimits/** -text
+/.agents/plugins/marketplace.json -text
+/dev/SHA256SUMS -text
+/docs/TRIALS.md -text
